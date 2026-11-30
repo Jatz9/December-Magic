@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December Magic ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #100d20;
+  --purple: #9b7bda;
+  --light: #e7d9ff;
+  --gold: #e9c98b;
+  --card: #211a35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #f7f1ff;
+  font-family: 'Quicksand', sans-serif;
+  background:
+    radial-gradient(ellipse at top, #34254f 0%, #171127 45%, #0c0a17 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  z-index: 0;
+  animation: snowfall linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+header {
+  text-align: center;
+  padding: 65px 20px 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.subtitle {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 8vw, 76px);
+  font-weight: normal;
+  margin: 12px 0;
+  color: #f0e5ff;
+  text-shadow: 0 0 25px #a77be255;
+}
+
+.description {
+  color: #c5b5dc;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.countdown {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 24px;
+  border: 1px solid #a78bd54a;
+  border-radius: 50px;
+  background: #ffffff08;
+  color: #e8d8ff;
+  font-size: 13px;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.door {
+  min-height: 115px;
+  position: relative;
+  border: 1px solid #b79ae745;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #34264c, #1e1730);
+  color: #f4eaff;
+  cursor: pointer;
+  transition: 0.25s;
+  overflow: hidden;
+  box-shadow: 0 6px 18px #00000022;
+}
+
+.door:hover:not(.locked) {
+  transform: translateY(-5px);
+  border-color: #d8bdff;
+  box-shadow: 0 0 24px #a887e533;
+}
+
+.door .number {
+  display: block;
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+}
+
+.door .gift {
+  font-size: 22px;
+  display: block;
+  margin-top: 3px;
+}
+
+.door.opened {
+  background: linear-gradient(145deg, #65518c, #38294e);
+  border-color: #e4c98d80;
+}
+
+.door.opened .number {
+  color: #f2d59a;
+}
+
+.door.locked {
+  cursor: not-allowed;
+  opacity: 0.65;
+  background: #171324;
+}
+
+.door.locked .gift {
+  filter: grayscale(1);
+}
+
+.door.today {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 18px #e9c98b33;
+}
+
+.door.today::after {
+  content: "✦";
+  color: var(--gold);
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px 10px 60px;
+  color: #9988b7;
+  font-size: 12px;
+}
+
+/* POPUP */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #080611cc;
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border: 1px solid #b79ae755;
+  background: linear-gradient(145deg, #302447, #181222);
+  border-radius: 25px;
+  padding: 35px 25px;
+  box-shadow: 0 0 60px #8e6dc522;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-date {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.modal-gift {
+  font-size: 55px;
+  margin: 18px 0;
+}
+
+.modal-content h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  font-weight: normal;
+  color: #f1e5ff;
+}
+
+.modal-content p {
+  color: #d1c1e8;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.close {
+  margin-top: 20px;
+  border: 1px solid #a98bda77;
+  background: #8b6cbd33;
+  color: #f5eaff;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close:hover {
+  background: #8b6cbd77;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding-top: 45px;
+  }
+
+  .calendar {
+    gap: 9px;
+  }
+
+  .door {
+    min-height: 85px;
+    border-radius: 14px;
+  }
+
+  .door .number {
+    font-size: 29px;
+  }
+
+  .door .gift {
+    font-size: 19px;
+  }
+
+  main {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="subtitle">A little magic every day</div>
+  <h1>December Magic ✦</h1>
+  <div class="description">
+    25 days. 25 surprises. A little bit of magic.
+  </div>
+  <div class="countdown" id="countdown">
+    Loading Christmas magic...
+  </div>
+</header>
+
+<main>
+  <div class="calendar" id="calendar"></div>
+</main>
+
+<div class="footer">
+  Made with love & a little Christmas magic ✦
+</div>
+
+<!-- POPUP DEL REGALO -->
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-date" id="modalDate"></div>
+    <div class="modal-gift" id="modalEmoji"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <button class="close" onclick="closeModal()">Close ✦</button>
+  </div>
+</div>
+
+<script>
+
+// ====================================
+// CONFIGURACIÓN
+// ====================================
+
+// TRUE = todos los regalos abiertos para probar
+// FALSE = se desbloquean según el día de diciembre
+
+const TEST_MODE = true;
+
+
+// ====================================
+// TUS 25 REGALOS
+// Cambia títulos, mensajes y emojis
+// ====================================
+
+const prizes = [
+  {
+    emoji: "📩",
+    title: "Un pequeño mensajito para ti, mi amor",
+    text: "Espero que este pequeño calendario te haga tan feliz como tu me haces a mi todos los dias, bomboncito. Cada día de este mes preparé algo muy sencillo pero con todo mi corazón para ti, my love. Te amo, chocolatito. ♡"
+  },
+  {
+    emoji: "🎵",
+    title: "A song for you, my love",
+    text: `Nuestro primer beso con esta canción:
+      <iframe
+        width="100%"
+        height="200"
+        src="https://www.youtube-nocookie.com/embed/6cF6b6pLijE"
+        title="Nuestra canción"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>`
+  },
+    {
+  emoji: "💌",
+  title: "Una pequeña cartita para ti mi amor",
+  text: `Te amo, mi niño ✨<br><br> 
+  <img src="./images/carta%201.png" alt="Carta de amor" width="250">`
+  }, 
+  {
+    emoji: "📸",
+    title: "Un pequeño recuerdo 🤭",
+    text: `<img src="./images/foto 1.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🍫",
+    title: "Something sweet",
+    text: "Hoy 5 de diciembre por fin nos vemos, mi amor. Te quiero regalar un pequeño dulce."
+  },
+  {
+    emoji: "🤭",
+    title: "Hoy solamente  una fotito que me da mucha risa",
+    text: `<img src="./images/foto 2.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "⭐",
+    title: "Cinco cositas que me encantan de ti",
+    text: `<img src="./images/carta 2.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🧸",
+    title: "El mundo esta lleno de coincidencias, y tu eres mi mejor coincidencia.",
+    text: `<img src="./images/foto 3.png" alt="Recuerdo" width="250">`
+  },
+   {
+  emoji: "🎧",
+  title: "Un pequeño audio para ti, mi amor",
+  text: `💜<br><br>
+  <audio controls preload="metadata">
+    <source src="./images/Audio%201.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+  </audio>`
+},
+  {
+    emoji: "🎟️",
+    title: "A coupon!",
+    text: "This coupon can be exchanged for something special. You decide what it is!"
+  },
+  {
+    emoji: "📼",
+    title: "Playlist",
+    text: `Una pequeña canción que nos gusta, my love:<br>
+      <iframe
+        width="100%"
+        height="200"
+        src="https://www.youtube.com/embed/UZ6hbBg3t4U"
+        title="Nuestra canción"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>`
+  },
+  {
+    emoji: "🌙",
+    title: "De aqui a la luna y de regreso, my love. 💙",
+    text: `<img src="./images/foto 4.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🔐",
+    title: "Secret message:",
+    text: `<img src="./images/foto 5.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🖼️",
+    title: "Ha sido de los unicos dibujos que dibuje por mi misma. Odio dibujar, pero lo hice para ti, mi amor. 💜",
+    text: `<img src="./images/foto 6.jpeg" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🎀",
+    title: "For you, my dear 💜",
+    text: `<img src="./images/carta 3.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🎶",
+    title: "I lOVE YOU, MY LOVE 💜",
+    text: `💙<br><br>
+  <audio controls preload="metadata">
+    <source src="./images/Audio%202.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+  </audio>`
+  },
+  {
+    emoji: "💙",
+    title: "Me gustaría recrear esta foto🤭",
+    text: `<img src="./images/foto 7.jpeg" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🌟",
+    title: "Si pudiera pedir un deseo, sería tener más momentos contigo, mi amor. 💜",
+    text: `<img src="./images/foto 8.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🎥",
+    title: "¿Dirías que es tu canción favorita? 🤭",
+    text: `<iframe 
+        width="100%"
+        height="200"
+        src="https://www.youtube.com/embed/y2mcMXi3J78"
+        title="Nuestra canción"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen> 
+     </iframe>`
+  }, 
+  {
+    emoji: "✉️",
+    title: "Another surprise",
+    text: `<img src="./images/carta 4.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🌙",
+    title: "A peaceful moment🤭",
+    text: `<img src="./images/foto 9.jpeg" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "❤️",
+    title: "Entre tantas personas que existen, qué bonito que existas tú",
+    text:`<img src="./images/foto 10.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "✨",
+    title: "Ya casi es Navidad, my love. 💜",
+    text: `💙<br><br>
+  <audio controls preload="metadata">
+    <source src="./images/Audio%203.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+  </audio>`
+  },
+  {
+    emoji: "💗",
+    title: "Feliz nochebuena!",
+    text: `<img src="./images/carta 5.png" alt="Recuerdo" width="250">`
+  },
+  {
+    emoji: "🎄💗",
+    title: "Your final gift",
+    text: `<img src="./images/carta 6.png" alt="Recuerdo" width="250"> ♡<br><br>
+  <audio controls preload="metadata">
+    <source src="./images/Audio%204.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+  </audio>`
+  }
+];
+
+
+// ====================================
+// CREAR CALENDARIO
+// ====================================
+
+const calendar = document.getElementById("calendar");
+
+function isUnlocked(day) {
+  if (TEST_MODE) return true;
+
+  const now = new Date();
+  return now.getMonth() === 11 && now.getDate() >= day;
+}
+
+function createCalendar() {
+  for (let day = 1; day <= 25; day++) {
+
+    const button = document.createElement("button");
+    button.className = "door";
+    button.id = "day-" + day;
+
+    const unlocked = isUnlocked(day);
+
+    if (!unlocked) {
+      button.classList.add("locked");
+    }
+
+    const saved = localStorage.getItem("opened-day-" + day);
+
+    if (saved) {
+      button.classList.add("opened");
+    }
+
+    button.innerHTML = `
+      <span class="number">${day}</span>
+      <span class="gift">${unlocked ? (saved ? "✨" : "🎁") : "🔒"}</span>
+    `;
+
+    button.onclick = () => openGift(day);
+
+    calendar.appendChild(button);
+  }
+}
+
+
+// ====================================
+// ABRIR REGALO
+// ====================================
+
+function openGift(day) {
+  if (!isUnlocked(day)) {
+    alert("This gift is not ready yet! Come back on day " + day + " 🎄");
+    return;
+  }
+
+  const prize = prizes[day - 1];
+
+  localStorage.setItem("opened-day-" + day, "true");
+
+  const button = document.getElementById("day-" + day);
+  button.classList.add("opened");
+
+  button.querySelector(".gift").textContent = "✨";
+
+  document.getElementById("modalDate").textContent =
+    "December " + day;
+
+  document.getElementById("modalEmoji").textContent =
+    prize.emoji;
+
+  document.getElementById("modalTitle").textContent =
+    prize.title;
+
+  document.getElementById("modalText").innerHTML =
+    prize.text;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click", (e) => {
+  if (e.target.id === "modal") {
+    closeModal();
+  }
+});
+
+
+// ====================================
+// CUENTA REGRESIVA
+// ====================================
+
+function updateCountdown() {
+  const now = new Date();
+  const christmas = new Date(now.getFullYear(), 11, 25);
+  const difference = christmas - now;
+
+  if (difference <= 0) {
+    document.getElementById("countdown").textContent =
+      "Merry Christmas! 🎄";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+  document.getElementById("countdown").textContent =
+    days + " days until Christmas ✦";
+}
+
+
+// ====================================
+// NIEVE
+// ====================================
+
+function createSnow() {
+  for (let i = 0; i < 35; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 10 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 8 + 5) + "s";
+    snow.style.animationDelay = (Math.random() * -15) + "s";
+
+    document.body.appendChild(snow);
+  }
+}
+
+
+// ====================================
+// INICIAR
+// ====================================
+
+createCalendar();
+createSnow();
+updateCountdown();
+
+</script>
+
+</body>
+</html>
